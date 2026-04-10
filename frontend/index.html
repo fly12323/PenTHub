@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>PenTHub</title>
+    <link rel="stylesheet" href="./src/style.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">PenTHub</h1>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索工具... (Ctrl+F)" autocomplete="off"/>
+                <button id="addBtn" class="btn-add">+ 添加工具</button>
+            </div>
+        </header>
+
+        <!-- Tool Grid -->
+        <main class="tool-grid" id="toolGrid"></main>
+
+        <!-- Notes Panel -->
+        <div class="notes-panel" id="notesPanel">
+            <div class="notes-header">
+                <h3 id="notesTitle">笔记</h3>
+                <div class="notes-actions">
+                    <button id="editNoteBtn" class="btn-icon">编辑</button>
+                    <button id="closeNotesBtn" class="btn-icon">关闭</button>
+                </div>
+            </div>
+            <div class="notes-content" id="notesContent"></div>
+            <div class="notes-edit" id="notesEdit" style="display:none;">
+                <textarea id="notesTextarea" placeholder="输入笔记内容..."></textarea>
+                <div class="notes-edit-actions">
+                    <button id="saveNoteBtn" class="btn-primary">保存</button>
+                    <button id="cancelNoteBtn" class="btn-secondary">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Modal -->
+        <div class="modal" id="toolModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">添加工具</h3>
+                    <button id="closeModalBtn" class="btn-icon">&times;</button>
+                </div>
+                <form id="toolForm">
+                    <input type="hidden" id="toolId"/>
+                    <div class="form-group">
+                        <label for="toolName">名称 *</label>
+                        <input type="text" id="toolName" required placeholder="工具名称"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolType">类型 *</label>
+                        <select id="toolType" required>
+                            <option value="exe">Windows EXE</option>
+                            <option value="wsl_cli">WSL 命令行</option>
+                            <option value="web">Web 工具</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="pathGroup">
+                        <label for="toolPath">路径 (EXE 文件路径)</label>
+                        <input type="text" id="toolPath" placeholder="D:\PentestTools\tool.exe"/>
+                    </div>
+                    <div class="form-group" id="commandGroup" style="display:none;">
+                        <label for="toolCommand">命令 (WSL 命令)</label>
+                        <input type="text" id="toolCommand" placeholder="nmap -sV 192.168.1.1"/>
+                    </div>
+                    <div class="form-group" id="urlGroup" style="display:none;">
+                        <label for="toolURL">URL (Web 工具地址)</label>
+                        <input type="url" id="toolURL" placeholder="https://example.com"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolCategory">分类 *</label>
+                        <input type="text" id="toolCategory" required placeholder="信息收集/Web安全/漏洞利用..."/>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolTags">标签 (逗号分隔)</label>
+                        <input type="text" id="toolTags" placeholder="端口,服务识别"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolNotes">笔记</label>
+                        <textarea id="toolNotes" rows="3" placeholder="使用说明、注意事项..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">保存</button>
+                        <button type="button" id="cancelModalBtn" class="btn-secondary">取消</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+    </div>
+    <script src="./src/main.js" type="module"></script>
+</body>
+</html>

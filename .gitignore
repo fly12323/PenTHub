@@ -1,0 +1,7 @@
+build/bin
+node_modules
+frontend/dist
+*.exe
+go.sum
+.DS_Store
+*.log
